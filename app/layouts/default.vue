@@ -1,0 +1,52 @@
+<template>
+  <div class="max-w-2xl min-h-screen mx-auto p-4 flex flex-col gap-4">
+    <header class="flex items-center justify-between">
+      <div class="flex flex-col gap-1">
+        <h1 class="text-3xl font-bold">
+          Streako
+        </h1>
+
+        <p class="text-sm text-zinc-400">
+          1 / 1 done today
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <p class="text-sm text-zinc-400">
+          May 4 - May 10
+        </p>
+
+        <div class="flex items-center gap-3">
+          <UButton
+            label="Prev"
+          />
+          <UButton
+            label="Next"
+            disabled
+          />
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <USeparator icon="i-simple-icons-nuxtdotjs" />
+
+    <footer class="flex items-center justify-between">
+      <p class="text-sm text-zinc-400">
+        Built with Nuxt • © {{ new Date().getFullYear() }}
+      </p>
+
+      <UButton
+        to="https://github.com/bohdanmoroziuk/streako"
+        target="_blank"
+        icon="i-simple-icons-github"
+        aria-label="GitHub"
+        color="neutral"
+        variant="ghost"
+      />
+    </footer>
+  </div>
+</template>
