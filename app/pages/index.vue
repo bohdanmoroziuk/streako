@@ -5,7 +5,9 @@ const addHabit = (name: string) => {
 </script>
 
 <template>
-  <div>
+  <div class="flex flex-col gap-4">
     <HabitForm @submit="addHabit" />
+
+    <HabitList />
   </div>
 </template>
