@@ -1,16 +1,11 @@
 <script setup lang="ts">
-const habits = ref([
-  {
-    id: '1',
-    name: 'Read a book',
-  },
-  {
-    id: '2',
-    name: 'Have a walk',
-  },
-])
+import type { Habit } from '~~/shared/types/habit'
 
-const hasHabits = computed(() => habits.value.length > 0)
+const props = defineProps<{
+  habits: Habit[]
+}>()
+
+const hasHabits = computed(() => props.habits.length > 0)
 </script>
 
 <template>
