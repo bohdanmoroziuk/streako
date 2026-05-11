@@ -1,11 +1,7 @@
 <script setup lang="ts">
 import { useHabitsStore } from '~/stores/habits'
 
-const { habits } = useHabitsStore()
-
-const addHabit = (name: string) => {
-  console.log('New habit:', name)
-}
+const { habits, addHabit } = useHabitsStore()
 </script>
 
 <template>
