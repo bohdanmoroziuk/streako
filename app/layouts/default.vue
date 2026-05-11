@@ -2,6 +2,8 @@
 import { useHabitsStore } from '~/stores/habits'
 
 const { habitsCount, completedHabitsTodayCount } = useHabitsStore()
+
+const { visibleDatesRangeLabel, canGoToNextWeek, goToPreviousWeek, goToNextWeek } = useVisibleDates()
 </script>
 
 <template>
@@ -19,16 +21,18 @@ const { habitsCount, completedHabitsTodayCount } = useHabitsStore()
 
       <div class="flex flex-col gap-1">
         <p class="text-sm text-zinc-400">
-          May 4 - May 10
+          {{ visibleDatesRangeLabel }}
         </p>
 
         <div class="flex items-center gap-3">
           <UButton
             label="Prev"
+            @click="goToPreviousWeek"
           />
           <UButton
             label="Next"
-            disabled
+            :disabled="!canGoToNextWeek"
+            @click="goToNextWeek"
           />
         </div>
       </div>

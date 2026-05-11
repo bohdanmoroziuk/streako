@@ -30,16 +30,13 @@ const hasStreak = computed(() => {
   return streak.value > 0
 })
 
-const visibleDates = ref(eachDayOfInterval({
-  start: startOfWeek(new Date(), { weekStartsOn: 1 }),
-  end: endOfWeek(new Date(), { weekStartsOn: 1 }),
-}))
-
 const getVisibleDateButtonColor = (date: Date) => {
   return completedDates.value.some(completedDate => isSameDay(completedDate, date))
     ? 'info'
     : 'neutral'
 }
+
+const { visibleDates } = useVisibleDates()
 </script>
 
 <template>
