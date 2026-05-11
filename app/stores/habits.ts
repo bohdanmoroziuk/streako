@@ -3,6 +3,16 @@ import type { Habit } from '~~/shared/types/habit'
 export const useHabitsStore = () => {
   const habits = useState<Habit[]>('habits', () => [])
 
+  const habitsCount = computed(() => {
+    return habits.value.length
+  })
+
+  const completedHabitsTodayCount = computed(() => {
+    return habits.value
+      .filter(habit => habit.completedDates.some(completedDate => isToday(completedDate)))
+      .length
+  })
+
   const createHabit = (name: string): Habit => {
     return {
       id: generateId(),
@@ -44,6 +54,8 @@ export const useHabitsStore = () => {
 
   return {
     habits,
+    habitsCount,
+    completedHabitsTodayCount,
     addHabit,
     deleteHabit,
     toggleHabitCompletion,

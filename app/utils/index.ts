@@ -7,5 +7,6 @@ export {
   endOfWeek,
   isSameDay,
   isFuture,
+  isToday,
   subDays,
 } from 'date-fns'

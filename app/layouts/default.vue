@@ -1,3 +1,9 @@
+<script setup lang="ts">
+import { useHabitsStore } from '~/stores/habits'
+
+const { habitsCount, completedHabitsTodayCount } = useHabitsStore()
+</script>
+
 <template>
   <div class="max-w-2xl min-h-screen mx-auto p-4 flex flex-col gap-4">
     <header class="flex items-center justify-between">
@@ -7,7 +13,7 @@
         </h1>
 
         <p class="text-sm text-zinc-400">
-          1 / 1 done today
+          {{ completedHabitsTodayCount }} / {{ habitsCount }} done today
         </p>
       </div>
 
