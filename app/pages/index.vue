@@ -1,7 +1,7 @@
 <template>
-  <div>
-    <h1>
-      Streako
-    </h1>
+  <div class="flex flex-col gap-4">
+    <HabitForm />
+
+    <HabitList />
   </div>
 </template>
