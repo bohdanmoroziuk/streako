@@ -1,14 +1,11 @@
 <script setup lang="ts">
-import type { Habit } from '~~/shared/types/habit'
+import { useHabitsStore } from '~/stores/habits'
 
 const props = defineProps<{
   habit: Habit
 }>()
 
-const emit = defineEmits<{
-  'delete': [id: string]
-  'toggle-completion': [id: string, date: Date]
-}>()
+const { deleteHabit, toggleHabitCompletion } = useHabitsStore()
 
 const completedDates = computed(() => {
   return props.habit.completedDates
@@ -60,7 +57,7 @@ const { visibleDates } = useVisibleDates()
         color="error"
         size="sm"
         variant="solid"
-        @click="emit('delete', habit.id)"
+        @click="deleteHabit(habit.id)"
       />
     </div>
 
@@ -72,7 +69,7 @@ const { visibleDates } = useVisibleDates()
         :disabled="isFuture(date)"
         :color="getVisibleDateButtonColor(date)"
         size="sm"
-        @click="emit('toggle-completion', habit.id, date)"
+        @click="toggleHabitCompletion(habit.id, date)"
       >
         <p class="font-medium">
           {{ format(date, 'EEE') }}

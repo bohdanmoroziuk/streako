@@ -1,10 +1,16 @@
-import type { Habit } from '~~/shared/types/habit'
+import { useHabitsService } from '~/services/habits'
 
 export const useHabitsStore = () => {
+  const habitsService = useHabitsService()
+
   const habits = useState<Habit[]>('habits', () => [])
 
   const habitsCount = computed(() => {
     return habits.value.length
+  })
+
+  const hasHabits = computed(() => {
+    return habitsCount.value > 0
   })
 
   const completedHabitsTodayCount = computed(() => {
@@ -13,49 +19,43 @@ export const useHabitsStore = () => {
       .length
   })
 
-  const createHabit = (name: string): Habit => {
-    return {
-      id: generateId(),
-      name,
-      completedDates: [],
+  const getHabits = async () => {
+    try {
+      habits.value = await habitsService.getHabits()
+    }
+    catch {
+      habits.value = []
     }
   }
 
-  const addHabit = (name: string) => {
-    const habit = createHabit(name)
+  const addHabit = async (name: string) => {
+    const habit = await habitsService.createHabit(name)
 
     habits.value = [...habits.value, habit]
 
     return habit
   }
 
-  const deleteHabit = (id: string) => {
+  const deleteHabit = async (id: string) => {
+    await habitsService.deleteHabit(id)
+
     habits.value = habits.value.filter(habit => habit.id !== id)
   }
 
-  const toggleHabitCompletion = (id: string, date: Date) => {
-    const habit = habits.value.find(habit => habit.id === id)
+  const toggleHabitCompletion = async (id: string, date: Date) => {
+    const updatedHabit = await habitsService.toggleHabitCompletion(id, date)
 
-    if (habit === undefined) return
+    if (updatedHabit === null) return
 
-    const completedDateIndex = habit.completedDates.findIndex(completedDate => isSameDay(completedDate, date))
-
-    habits.value = habits.value.map((habit) => {
-      if (habit.id !== id) return habit
-
-      return {
-        ...habit,
-        completedDates: completedDateIndex > -1
-          ? habit.completedDates.filter((_, index) => index !== completedDateIndex)
-          : [...habit.completedDates, date],
-      }
-    })
+    habits.value = habits.value.map(habit => habit.id === id ? updatedHabit : habit)
   }
 
   return {
     habits,
     habitsCount,
+    hasHabits,
     completedHabitsTodayCount,
+    getHabits,
     addHabit,
     deleteHabit,
     toggleHabitCompletion,

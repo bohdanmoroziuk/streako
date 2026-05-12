@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { FormError, FormSubmitEvent } from '@nuxt/ui'
 
-const emit = defineEmits<{
-  submit: [name: string]
-}>()
+import { useHabitsStore } from '~/stores/habits'
+
+const { addHabit } = useHabitsStore()
 
 const { state, resetState } = useFormState({ name: '' })
 
@@ -21,8 +21,8 @@ const validate = (state: Partial<Schema>): FormError[] => {
   return []
 }
 
-const submit = (event: FormSubmitEvent<Schema>) => {
-  emit('submit', event.data.name)
+const submit = async (event: FormSubmitEvent<Schema>) => {
+  await addHabit(event.data.name)
   resetState()
 }
 </script>
